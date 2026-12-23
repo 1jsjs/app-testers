@@ -5,13 +5,13 @@ Compares models and effort levels on the demo app, whose 11 bugs are known ([BUG
 | | |
 |---|---|
 | Cases ([cases.json](cases.json)) | 20 personas on `demo-app`, 6 of them again on `demo-app-fixed`, the same app without the bugs |
-| Bugs found (main score) | Of the bugs this persona's phone can show (`expect`), the share it reported. 181 bugs in all |
+| Bugs found (main score) | Of the bugs this persona's phone can show (`expect`), the share it reported. 176 bugs in all |
 | False alarms | On the fixed app, how many of the 11 bugs were reported although they are gone |
 | Completed | Did the agent finish and write both report files |
 | Judge | Claude Opus 5.6 matches each finding to the 11 bugs ([bugs.json](bugs.json) says what counts). It sees neither the model nor the app version |
 | Variants ([variants.json](variants.json)) | Sonnet 5.5 as it runs today, Haiku 5.5, Sonnet 5.6 at medium and at low effort |
 
-`unsure` lists bugs that may or may not show on that phone. They are noted and not scored until someone has looked at the screenshots. Real problems that are not among the 11 are counted apart (`other_reports`) and cost nothing.
+`unsure` lists bugs that may or may not show on that phone. They are noted and not scored. Once the screenshots of a full round show which phones have them, change `cases.json` and run `rescore`: every variant is scored again by the same rule, with no new run. Real problems that are not among the 11 are counted apart (`other_reports`) and cost nothing.
 
 ## Run it
 

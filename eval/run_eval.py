@@ -8,6 +8,7 @@ is matched to the 11 planted bugs by a judge that is told neither the model nor 
   python3 eval/run_eval.py dispatch --variant v1 --reps 2          starts the runs (uses your Claude plan)
   python3 eval/run_eval.py collect  --variant v1                   downloads, grades, writes results.jsonl
   python3 eval/run_eval.py review   --variant v1 --n 30            verdicts of the judge, to check by hand
+  python3 eval/run_eval.py rescore                                 after a change of cases.json, no new run
   python3 eval/run_eval.py compare                                 each variant against the baseline
   python3 eval/run_eval.py selftest                                the judge on reports with known answers
 
@@ -380,6 +381,22 @@ def collect(a):
             append(folder / "runs.jsonl", {"run": r["run"], "collected": True})
 
 
+def rescore(_):
+    """Applies today's cases.json to the verdicts already given, for every variant."""
+    cases = {c["id"]: c for c in load("cases.json")}
+    for path in sorted(FLOW.glob("*/results.jsonl")):
+        rows = lines(path)
+        for r in rows:
+            case, found = cases[r["prompt_id"]], set(r["meta"]["found"])
+            expect, unsure = set(case["expect"]), set(case["unsure"])
+            r["grade"] = score(case, found, r["grade"]["completed"])
+            r["explanation"] = {"recall" if expect else "false_alarms": f"found {sorted(found)}, missed {sorted(expect - found)}"}
+            r["meta"].update(missed=sorted(expect - found), unsure_found=sorted(found & unsure),
+                             unexpected=sorted(found - expect - unsure))
+        path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+        print(path.parent.name, [(r["prompt_id"], r["rep"], r["grade"]) for r in rows])
+
+
 def review(a):
     rows = [(r, t, b, w) for r in lines(FLOW / a.variant / "results.jsonl") for t, b, w in r["meta"]["verdicts"]]
     random.Random(1).shuffle(rows)
@@ -455,7 +472,7 @@ def selftest(_, ask=call_judge):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("command", choices=["plan", "approve", "dispatch", "collect", "review", "compare", "selftest"])
+    p.add_argument("command", choices=["plan", "approve", "dispatch", "collect", "rescore", "review", "compare", "selftest"])
     p.add_argument("--variant", default="baseline", choices=list(load("variants.json")))
     p.add_argument("--reps", type=int, default=1)
     p.add_argument("--cases", help="only these case ids, comma-separated")

@@ -268,7 +268,7 @@ jobs:
       # The agent runs in this checkout. The demo app's bug list, its source and the evaluation's
       # answers must not be in reach (`ls` and `adb push` see every file): the app is built already.
       - name: Hide the answers of the demo app
-        run: rm -rf demo-app demo-app-fixed eval docs i18n dashboard README.md CHANGELOG.md
+        run: rm -rf demo-app demo-app-fixed eval tests docs i18n dashboard README.md CHANGELOG.md
 
       # The emulator resolves DNS through the host (-dns-server 127.0.0.1):
       # dnsmasq answers 0.0.0.0 for blocked hosts, iptables drops their real IPs.
@@ -418,7 +418,7 @@ jobs:
       # The agent runs in this checkout. The demo app's bug list, its source and the evaluation's
       # answers must not be in reach (`ls` and `adb push` see every file): the app is built already.
       - name: Hide the answers of the demo app
-        run: rm -rf demo-app demo-app-fixed eval docs i18n dashboard README.md CHANGELOG.md
+        run: rm -rf demo-app demo-app-fixed eval tests docs i18n dashboard README.md CHANGELOG.md
 
       # The simulator uses the Mac's network: /etc/hosts + pf block the hosts.
       - name: Block analytics and ad hosts

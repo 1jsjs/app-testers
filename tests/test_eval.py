@@ -67,7 +67,7 @@ class Grade(unittest.TestCase):
 
     def test_unsure_bugs_are_noted_and_change_nothing(self):
         case = CASES["layla"]
-        self.assertEqual(case["unsure"], [7])
+        self.assertEqual(case["unsure"], [4, 7])
         row, _ = self.grade(case, ["bug 7", "bug 1"])
         self.assertEqual(row["grade"]["recall"], 1 / 8)
         self.assertEqual(row["meta"]["unsure_found"], [7])
@@ -129,13 +129,13 @@ class Files(unittest.TestCase):
             if 10 in c["expect"]:
                 self.assertEqual(p["device"]["theme"], "dark", c["id"])
         self.assertEqual(len(CASES), 26)
-        self.assertEqual(sum(len(c["expect"]) for c in CASES.values()), 181)
+        self.assertEqual(sum(len(c["expect"]) for c in CASES.values()), 176)
 
     def test_the_agents_cannot_reach_the_answers(self):
         text = (ROOT / ".github/workflows/agent-testers.yml").read_text(encoding="utf-8")
         for job in ("\n  android:", "\n  ios:"):
             steps = text.split(job)[1]
-            hide = steps.index("rm -rf demo-app demo-app-fixed eval")
+            hide = steps.index("rm -rf demo-app demo-app-fixed eval tests")
             self.assertLess(hide, steps.index("run_agent.sh"))
 
     def test_a_judge_that_is_not_compared(self):
