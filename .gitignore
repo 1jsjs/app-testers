@@ -8,3 +8,11 @@ demo-app/ios/
 demo-app/.expo/
 .DS_Store
 __pycache__/
+demo-app-fixed/android/
+demo-app-fixed/ios/
+demo-app-fixed/.expo/
+# eval/: downloaded runs, conversations and what can be built again
+/.claude/hillclimb/*/_raw/
+/.claude/hillclimb/**/traces/
+/.claude/hillclimb/*/report.html
+/.claude/hillclimb/*/trajectory/

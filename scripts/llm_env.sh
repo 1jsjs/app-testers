@@ -12,6 +12,16 @@
 #   not the dozen others Claude Code would describe on every turn
 export FORCE_PROMPT_CACHING_5M="${FORCE_PROMPT_CACHING_5M:-1}"
 AGENT_TOOLS="${AGENT_TOOLS:-Bash,Read,Write,Edit}"
+# An effort level can follow the model: claude-sonnet-5-6@low. GitHub allows 25 workflow
+# inputs and all are taken, so it travels in the model input. Without it, Claude Code's default.
+EFFORT=""
+case "${MODEL:-}" in
+  *@low | *@medium | *@high | *@xhigh | *@max) EFFORT=${MODEL##*@}; MODEL=${MODEL%@*} ;;
+  *@*) if [ -z "${LLM_BASE_URL:-}" ]; then
+      echo "unknown effort '${MODEL##*@}': use low, medium, high, xhigh or max" >&2
+      return 1
+    fi ;;
+esac
 if [ -n "${LLM_BASE_URL:-}" ]; then
   if [ -z "${LLM_API_KEY:-}" ]; then
     echo "llm_base_url is set, but the LLM_API_KEY secret is empty" >&2

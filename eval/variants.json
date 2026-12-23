@@ -1,0 +1,6 @@
+{
+  "baseline": {"model": "claude-sonnet-5-5", "effort": null, "label": "Sonnet 5.5, no effort set (today's setup)"},
+  "v1": {"model": "claude-haiku-5-5", "effort": null, "label": "Haiku 5.5, no effort set"},
+  "v2": {"model": "claude-sonnet-5-6", "effort": "medium", "label": "Sonnet 5.6, medium effort"},
+  "v3": {"model": "claude-sonnet-5-6", "effort": "low", "label": "Sonnet 5.6, low effort"}
+}

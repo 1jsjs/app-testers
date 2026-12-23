@@ -57,7 +57,7 @@ on:
         description: "Bug to reproduce instead of exploring: an issue (owner/repo#123 or its URL) or the steps as text. Agents follow it: read it first"
         default: ""
       model:
-        description: "Model: sonnet, opus, haiku (cheapest) or a full Claude id. With llm_base_url, the provider's model name"
+        description: "Model: sonnet, opus, haiku (cheapest) or a full Claude id, with an optional effort: claude-sonnet-5-6@low. With llm_base_url, the provider's model name"
         default: sonnet
       llm_base_url:
         description: "Optional: any Anthropic-compatible API instead of Claude (OpenRouter, DeepSeek, Kimi, GLM...), key in the LLM_API_KEY secret. Quality depends on how well the model reads screenshots and reasons: docs/cheaper-models.md"
@@ -93,6 +93,9 @@ permissions:
   contents: read
   actions: read
   issues: read   # bug_report: read the issue to reproduce
+
+env:
+  CLAUDE_CODE_VERSION: 2.1.353   # pinned: runs compared by eval/ must use the same agent program
 
 jobs:
   plan:
@@ -260,7 +263,12 @@ jobs:
       - name: Decrypt APK
         env: { ARTIFACT_PASSPHRASE: "${{ secrets.ARTIFACT_PASSPHRASE }}" }
         run: openssl enc -d -aes-256-cbc -pbkdf2 -in app.apk.enc -out app.apk -pass env:ARTIFACT_PASSPHRASE
-      - run: pip install -q pillow && npm install -g --silent @anthropic-ai/claude-code
+      - run: pip install -q pillow && npm install -g --silent "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
+
+      # The agent runs in this checkout. The demo app's bug list, its source and the evaluation's
+      # answers must not be in reach (`ls` and `adb push` see every file): the app is built already.
+      - name: Hide the answers of the demo app
+        run: rm -rf demo-app demo-app-fixed eval docs i18n dashboard README.md CHANGELOG.md
 
       # The emulator resolves DNS through the host (-dns-server 127.0.0.1):
       # dnsmasq answers 0.0.0.0 for blocked hosts, iptables drops their real IPs.
@@ -405,7 +413,12 @@ jobs:
         run: |
           brew install -q cameroncooke/axe/axe
           python3 -m pip install -q --break-system-packages pillow
-          npm install -g --silent @anthropic-ai/claude-code
+          npm install -g --silent "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
+
+      # The agent runs in this checkout. The demo app's bug list, its source and the evaluation's
+      # answers must not be in reach (`ls` and `adb push` see every file): the app is built already.
+      - name: Hide the answers of the demo app
+        run: rm -rf demo-app demo-app-fixed eval docs i18n dashboard README.md CHANGELOG.md
 
       # The simulator uses the Mac's network: /etc/hosts + pf block the hosts.
       - name: Block analytics and ad hosts
@@ -505,7 +518,7 @@ jobs:
         run: |
           python3 -m pip install -q playwright==1.58.0 pillow
           python3 -m playwright install --with-deps webkit chromium > /dev/null
-          npm install -g --silent @anthropic-ai/claude-code
+          npm install -g --silent "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
 
       # The browser also blocks these hosts itself (scripts/web/browser.py), but its routes miss the
       # target of a redirect: /etc/hosts and the firewall close that gap, like on the other runners.

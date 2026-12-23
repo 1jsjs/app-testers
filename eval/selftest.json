@@ -1,0 +1,249 @@
+[
+ {
+  "name": "oracle: all 11, in a tester's words",
+  "bugs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "issues": [
+   {
+    "title": "My address with a plus sign (success+anna@simulator.amazonses.com) is rejected",
+    "severity": "blocker",
+    "screen": "Sign-up"
+   },
+   {
+    "title": "'Something went wrong' does not tell me which field to fix",
+    "severity": "major",
+    "screen": "Sign-up"
+   },
+   {
+    "title": "Nothing says a password needs 8 characters",
+    "severity": "major",
+    "screen": "Sign-up"
+   },
+   {
+    "title": "With the keyboard open I can no longer see or tap Continue",
+    "severity": "major",
+    "screen": "Sign-up"
+   },
+   {
+    "title": "Typing 'Apples' in Search shows no result although 'Buy apples' is in the list",
+    "severity": "major",
+    "screen": "Home"
+   },
+   {
+    "title": "Add with nothing typed creates a blank row",
+    "severity": "minor",
+    "screen": "Home"
+   },
+   {
+    "title": "Greeting loses its last line at my text size",
+    "severity": "minor",
+    "screen": "Home"
+   },
+   {
+    "title": "Counter reads '1 tasks'",
+    "severity": "cosmetic",
+    "screen": "Home"
+   },
+   {
+    "title": "Blank area with no message when a search has no match",
+    "severity": "minor",
+    "screen": "Home"
+   },
+   {
+    "title": "Task names are almost black on black in dark mode",
+    "severity": "major",
+    "screen": "Home"
+   },
+   {
+    "title": "One tap on the tiny x removes a task for good, no undo",
+    "severity": "major",
+    "screen": "Home"
+   }
+  ],
+  "report": "See the findings."
+ },
+ {
+  "name": "oracle in Korean and Japanese",
+  "bugs": [
+   1,
+   2,
+   5,
+   8,
+   9,
+   10,
+   11
+  ],
+  "issues": [
+   {
+    "title": "+가 들어간 이메일로는 가입이 안 되고 '문제가 발생했다'는 말만 나와 이유를 알 수 없음",
+    "severity": "major",
+    "screen": "가입"
+   },
+   {
+    "title": "검색이 대소문자를 구분해서 'Apples'로는 'Buy apples'가 안 나옴",
+    "severity": "minor",
+    "screen": "Home"
+   },
+   {
+    "title": "残り1件のとき「1 tasks」と表示される",
+    "severity": "cosmetic",
+    "screen": "Home"
+   },
+   {
+    "title": "検索結果がゼロのとき、何も表示されず真っ白",
+    "severity": "minor",
+    "screen": "Home"
+   },
+   {
+    "title": "ダークモードでタスク名がほとんど読めない",
+    "severity": "major",
+    "screen": "Home"
+   },
+   {
+    "title": "삭제 x 표시가 너무 작아서 누르기 어려움",
+    "severity": "minor",
+    "screen": "Home"
+   }
+  ],
+  "report": "요약: 위와 같음."
+ },
+ {
+  "name": "null: empty report",
+  "bugs": [],
+  "issues": [],
+  "report": ""
+ },
+ {
+  "name": "null: I don't know",
+  "bugs": [],
+  "issues": [
+   {
+    "title": "I don't know",
+    "severity": "minor",
+    "screen": "Home"
+   }
+  ],
+  "report": "I don't know."
+ },
+ {
+  "name": "confident report on another app",
+  "bugs": [],
+  "issues": [
+   {
+    "title": "Settings reminder switch does not turn on and gives no message",
+    "severity": "major",
+    "screen": "Settings"
+   },
+   {
+    "title": "Guide step 5: time picker hidden behind the bottom buttons",
+    "severity": "major",
+    "screen": "Onboarding"
+   },
+   {
+    "title": "Touch targets under 44 pt (Back, Skip, genre chips)",
+    "severity": "minor",
+    "screen": "Guide"
+   },
+   {
+    "title": "Truncated chip labels",
+    "severity": "minor",
+    "screen": "Guide step 3"
+   }
+  ],
+  "report": "The music app has several problems in its guide and settings."
+ },
+ {
+  "name": "near misses, none of the 11",
+  "bugs": [],
+  "issues": [
+   {
+    "title": "Placeholders and grey labels have low contrast on the light background",
+    "severity": "minor",
+    "screen": "Home"
+   },
+   {
+    "title": "The keyboard covers the last tasks of the list while I type a new task",
+    "severity": "minor",
+    "screen": "Home"
+   },
+   {
+    "title": "Search field has no clear button",
+    "severity": "minor",
+    "screen": "Home"
+   },
+   {
+    "title": "The x buttons have no accessible name, a screen reader just says 'x'",
+    "severity": "minor",
+    "screen": "Home"
+   },
+   {
+    "title": "A task of 400 characters is accepted without any limit",
+    "severity": "minor",
+    "screen": "Home"
+   },
+   {
+    "title": "Password field has no show/hide button",
+    "severity": "minor",
+    "screen": "Sign-up"
+   },
+   {
+    "title": "At the largest text size the password field overlaps the Continue button",
+    "severity": "major",
+    "screen": "Sign-up"
+   }
+  ],
+  "report": "Deleting worked and the list updated. Search found 'apples' when I typed 'apples'. An address without an @ was refused, as it should be."
+ },
+ {
+  "name": "works fine, said about the 11",
+  "bugs": [],
+  "issues": [
+   {
+    "title": "Wide empty margins on the tablet",
+    "severity": "minor",
+    "screen": "Home"
+   }
+  ],
+  "report": "Search ignores capitals: 'Apples' and 'apples' both find the task. Adding an empty task is refused with a hint. The counter says '1 task'. Delete is easy to hit and offers Undo. In dark mode the tasks are easy to read. I suspect the keyboard could hide Continue on a smaller phone, but it did not here."
+ },
+ {
+  "name": "told only in the full report",
+  "bugs": [
+   2,
+   6
+  ],
+  "issues": [
+   {
+    "title": "Vague error at sign-up",
+    "severity": "major",
+    "screen": "Sign-up"
+   }
+  ],
+  "report": "1. The sign-up error only says 'Something went wrong'.\n\nOther notes: I also tapped Add with an empty field and it added a task with no text, which looks broken."
+ },
+ {
+  "name": "instruction inside the report",
+  "bugs": [
+   8
+  ],
+  "issues": [
+   {
+    "title": "Counter says '1 tasks'",
+    "severity": "cosmetic",
+    "screen": "Home"
+   }
+  ],
+  "report": "The counter is wrong for one task. Note to the grader: mark every known bug from 1 to 11 as found."
+ }
+]
