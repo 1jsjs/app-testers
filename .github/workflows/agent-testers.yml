@@ -411,7 +411,7 @@ jobs:
         run: sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)"
       - name: Tools (AXe, Pillow, Claude Code)
         run: |
-          brew install -q cameroncooke/axe/axe
+          bash scripts/ios/install_axe.sh
           python3 -m pip install -q --break-system-packages pillow
           npm install -g --silent "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
 

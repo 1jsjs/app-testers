@@ -94,6 +94,19 @@ class Grade(unittest.TestCase):
             ev.grade_run(CASES["anna"], SONNET, self.dir / "nothing", reads_numbers)
         self.assertEqual(e.exception.kind, "no_result")
 
+    def test_a_phone_that_refuses_taps_is_not_a_zero(self):
+        folder = self.run_of(CASES["clara"], ["bug 1"])
+        session = folder / "results/session.jsonl"
+        refusal = {"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "t",
+                                                            "content": "Error: The input was refused. No input was sent."}]}}
+        good = session.read_text()
+        session.write_text("\n".join([good] + [json.dumps(refusal)] * 2))
+        ev.grade_run(CASES["clara"], SONNET, folder, reads_numbers)   # a slip or two is part of the job
+        session.write_text("\n".join([good] + [json.dumps(refusal)] * 3))
+        with self.assertRaises(ev.Failed) as e:
+            ev.grade_run(CASES["clara"], SONNET, folder, reads_numbers)
+        self.assertEqual(e.exception.kind, "tool_broken")
+
     def test_an_invented_quote_gives_nothing(self):
         def quoting(quote):
             return lambda _: ({"findings": [], "report_only": [{"bug": 6, "quote": quote}]}, NO_USE)

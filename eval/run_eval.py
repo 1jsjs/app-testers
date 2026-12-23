@@ -36,7 +36,7 @@ JUDGE, JUDGE_EFFORT = "claude-opus-5-6", "medium"
 # What decides a score: a change here asks for a new approval before anything is started
 HARNESS = ["eval/run_eval.py", "eval/bugs.json", "eval/cases.json", "eval/variants.json", "AGENT_BRIEF.md",
            "personas.json", "demo-app/App.js", "demo-app-fixed/App.js", "scripts/llm_env.sh",
-           "scripts/android/run_agent.sh", "scripts/ios/run_agent.sh", ".github/workflows/agent-testers.yml"]
+           "scripts/android/run_agent.sh", "scripts/ios/run_agent.sh", "scripts/ios/install_axe.sh", ".github/workflows/agent-testers.yml"]
 METRICS = [{"id": "recall", "label": "Bugs found", "kind": "float", "scale": 1},
            {"id": "completed", "label": "Completed", "kind": "float", "scale": 1},
            {"id": "false_alarms", "label": "False alarms", "kind": "float", "scale": 11, "better": "lower"}]
@@ -210,6 +210,9 @@ def grade_run(case, variant, folder, ask=call_judge):
     turns, models, calls, version = transcript(lines(results / "session.jsonl"))
     if models != {variant["model"]}:
         raise Failed("model_mismatch", f"asked {variant['model']}, served {sorted(models)}")
+    refused = sum(t["content"].count("The input was refused") for t in turns if t["role"] == "tool_result")
+    if refused >= 3:   # AXe 2.3.0 did this: the phone was out of order, whatever the model
+        raise Failed("tool_broken", f"the tool that taps refused {refused} inputs")
     used = usage((out.get("modelUsage") or {}).get(variant["model"], {}))
     if not used["output_tokens"] or not out.get("duration_ms"):
         raise Failed("no_usage", "token counts or duration are missing")

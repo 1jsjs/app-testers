@@ -26,7 +26,7 @@ python3 eval/run_eval.py review --variant baseline            # 30 verdicts of t
 python3 eval/run_eval.py compare
 ```
 
-`dispatch` skips what already has a score or is still running, so the same command also runs again what failed. A run stopped by a usage limit, a broken phone, another model than the one asked or a judge error is never a zero: it goes to `errors.jsonl`.
+`dispatch` skips what already has a score or is still running, so the same command also runs again what failed. A run stopped by a usage limit, a broken phone or tap tool, another model than the one asked or a judge error is never a zero: it goes to `errors.jsonl`.
 
 ## What keeps the comparison fair
 
